@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070B12">
+  <meta name="description" content="Deep Cut — Reverse-popularity sports trivia. Name the rarest correct answer across NFL, NBA, MLB, NHL, NCAA, and Golf to drive downfield.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Deep Cut">
+  <title>Deep Cut — Sports Reverse-Popularity Trivia</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="stadium-backdrop" aria-hidden="true">
+    <div class="floodlight floodlight-left"></div>
+    <div class="floodlight floodlight-right"></div>
+    <div class="turf-grid"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- ===================================================================
+         HOME / KICKOFF VIEW
+         =================================================================== -->
+    <section id="view-home" class="view is-active" aria-label="Deep Cut Home">
+      <header class="top-bar">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v15"/>
+              <path d="m7 13 5 6 5-6"/>
+            </svg>
+          </span>
+          <span class="brand-name">Deep Cut</span>
+        </div>
+
+        <div class="icon-actions">
+          <button type="button" class="icon-btn" id="btn-open-rules" aria-label="How to play" title="How to play">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9.4 9.3a2.7 2.7 0 0 1 5.1.9c0 1.8-2.5 2.4-2.5 3.8"/>
+              <circle cx="12" cy="17.2" r="0.6" fill="currentColor"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-open-stats" aria-label="Career stats" title="Career stats">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 19V11"/>
+              <path d="M12 19V5"/>
+              <path d="M19 19V8"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn btn-sound-toggle" aria-label="Toggle sound" title="Toggle sound" aria-pressed="true">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-main">
+        <div class="hero-block">
+          <p class="eyebrow">Reverse-Popularity Sports Trivia</p>
+          <h1 class="hero-title">Deep Cut</h1>
+          <p class="hero-subtitle">
+            Skip the obvious pick. Name the rarest correct answer in 25&nbsp;seconds to drive further downfield.
+          </p>
+        </div>
+
+        <!-- Compact 6-Tier Yardage Ladder Preview -->
+        <div class="tier-preview" aria-label="Six sports rarity tiers">
+          <div class="tier-preview-header">
+            <span>Rarity Ladder</span>
+            <span class="tier-preview-sub">No speed bonus · Obscurity wins</span>
+          </div>
+          <div class="tier-ladder-rows">
+            <div class="tier-row" style="--tier-color: #94A3B8">
+              <span class="tier-dot"></span>
+              <span class="tier-name">Bandwagon</span>
+              <span class="tier-val">10 pts · 100 yds</span>
+            </div>
+            <div class="tier-row" style="--tier-color: #38BDF8">
+              <span class="tier-dot"></span>
+              <span class="tier-name">Casual Fan</span>
+              <span class="tier-val">20 pts · 200 yds</span>
+            </div>
+            <div class="tier-row" style="--tier-color: #22C55E">
+              <span class="tier-dot"></span>
+              <span class="tier-name">Box Score</span>
+              <span class="tier-val">40 pts · 400 yds</span>
+            </div>
+            <div class="tier-row" style="--tier-color: #EAB308">
+              <span class="tier-dot"></span>
+              <span class="tier-name">Film Room</span>
+              <span class="tier-val">60 pts · 600 yds</span>
+            </div>
+            <div class="tier-row" style="--tier-color: #F97316">
+              <span class="tier-dot"></span>
+              <span class="tier-name">Stat Head</span>
+              <span class="tier-val">80 pts · 800 yds</span>
+            </div>
+            <div class="tier-row tier-row-hof" style="--tier-color: #FBBF24">
+              <span class="tier-dot"></span>
+              <span class="tier-name">Hall of Fame Deep Cut</span>
+              <span class="tier-val">100 pts · 1,000 yds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- League Coverage Strip -->
+        <div class="league-strip" aria-label="Covered sports">
+          <span>NFL</span>
+          <span>NBA</span>
+          <span>MLB</span>
+          <span>NHL</span>
+          <span>NCAA</span>
+          <span>GOLF</span>
+        </div>
+
+        <!-- Mode Actions -->
+        <div class="mode-actions">
+          <button type="button" class="btn-primary" id="btn-start-classic">
+            <span class="btn-label-stack">
+              <span class="btn-main-text">Play Classic</span>
+              <span class="btn-sub-text">7 rounds · Max 700 pts / 7,000 yds</span>
+            </span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </button>
+
+          <button type="button" class="btn-secondary" id="btn-start-endless">
+            <span class="btn-label-stack">
+              <span class="btn-main-text">Endless Drive</span>
+              <span class="btn-sub-text">Unlimited prompts · Chase your longest streak</span>
+            </span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18.2 8.2a4 4 0 1 0 0 7.6c-2.5 0-4.2-3.8-6.2-3.8s-3.7 3.8-6.2 3.8a4 4 0 1 1 0-7.6c2.5 0 4.2 3.8 6.2 3.8s3.7-3.8 6.2-3.8Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Quick Local Stats Bar -->
+        <div class="home-stats-strip" aria-label="Your career highlights">
+          <div class="stat-cell">
+            <span class="stat-value" id="home-best-score">0</span>
+            <span class="stat-label">Best Classic</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-cell">
+            <span class="stat-value" id="home-best-streak">0</span>
+            <span class="stat-label">Best Streak</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-cell">
+            <span class="stat-value" id="home-games-played">0</span>
+            <span class="stat-label">Games</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTIVE GAME VIEW
+         =================================================================== -->
+    <section id="view-game" class="view" aria-label="Active Game">
+      <header class="game-hud">
+        <div class="hud-metric">
+          <span class="hud-label">Yards</span>
+          <span class="hud-value" id="hud-yards">0</span>
+        </div>
+
+        <div class="hud-center">
+          <div class="round-pips" id="hud-pips" aria-label="Round progress"></div>
+          <div class="hud-round-row">
+            <span class="hud-round-text" id="hud-round-text">Round 1 of 7</span>
+            <span class="hud-streak-pill is-hidden" id="hud-streak-pill">Streak 0</span>
+          </div>
+        </div>
+
+        <div class="hud-metric hud-metric-right">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+      </header>
+
+      <div class="hud-subbar">
+        <button type="button" class="text-btn" id="btn-quit-game">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <div class="hud-subbar-right">
+          <button type="button" class="text-btn text-btn-accent is-hidden" id="btn-end-endless">
+            Finish Drive
+          </button>
+          <button type="button" class="icon-btn icon-btn-sm btn-sound-toggle" aria-label="Toggle sound" title="Toggle sound" aria-pressed="true">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Stage: switches cleanly between Prompt Stage and Reveal Stage -->
+      <div class="game-stage">
+        <!-- PROMPT STAGE -->
+        <div id="stage-prompt" class="stage-panel is-active">
+          <div class="prompt-layout">
+            <div class="prompt-card">
+              <div class="prompt-meta">
+                <span class="league-badge" id="prompt-league">NFL</span>
+                <span class="grace-pill is-hidden" id="grace-pill">Get set…</span>
+              </div>
+              <h2 class="prompt-text" id="prompt-text">Loading prompt…</h2>
+              <p class="prompt-hint">Rarer valid answers drive further downfield. No speed bonus.</p>
+            </div>
+
+            <!-- Cumulative Vertical Stadium Drive Meter -->
+            <aside class="drive-meter" aria-label="Cumulative drive progress">
+              <div class="drive-meter-track">
+                <div class="drive-meter-fill" id="cumulative-fill"></div>
+                <div class="drive-meter-pin" id="cumulative-pin" aria-hidden="true"></div>
+                <div class="drive-meter-ticks" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <span class="drive-meter-cap" id="cumulative-cap">7k</span>
+            </aside>
+          </div>
+        </div>
+
+        <!-- POST-ROUND REVEAL STAGE (Vertical Field Animation + Tier + 3x 100-pt Examples) -->
+        <div id="stage-reveal" class="stage-panel" aria-live="polite">
+          <div class="reveal-grid">
+            <!-- Vertical Stadium Field Animation -->
+            <div class="field-lane" aria-label="Stadium field yardage drive">
+              <div class="field-surface">
+                <div class="field-endzone">HOF END ZONE</div>
+                <div class="field-zone-line" data-tier="100" style="--pos: 100%"><span>1,000</span></div>
+                <div class="field-zone-line" data-tier="80" style="--pos: 80%"><span>800</span></div>
+                <div class="field-zone-line" data-tier="60" style="--pos: 60%"><span>600</span></div>
+                <div class="field-zone-line" data-tier="40" style="--pos: 40%"><span>400</span></div>
+                <div class="field-zone-line" data-tier="20" style="--pos: 20%"><span>200</span></div>
+                <div class="field-zone-line" data-tier="10" style="--pos: 10%"><span>100</span></div>
+                <div class="field-progress-trail" id="field-trail"></div>
+                <div class="field-ball-marker" id="field-ball">
+                  <span class="ball-core"></span>
+                </div>
+                <div class="field-los">LOS · 0</div>
+              </div>
+            </div>
+
+            <!-- Reveal Details Card -->
+            <div class="reveal-card">
+              <div class="reveal-tier-badge" id="reveal-tier-badge">Hall of Fame Deep Cut</div>
+              <div class="reveal-score-line">
+                <span class="reveal-points" id="reveal-points">+100 pts</span>
+                <span class="reveal-yards" id="reveal-yards">+1,000 yds</span>
+              </div>
+
+              <div class="reveal-answer-box">
+                <span class="reveal-answer-label" id="reveal-answer-label">Your Pick</span>
+                <strong class="reveal-answer-name" id="reveal-answer-name">—</strong>
+                <span class="reveal-match-note is-hidden" id="reveal-match-note"></span>
+              </div>
+
+              <p class="reveal-flavor" id="reveal-flavor"></p>
+
+              <div class="deep-cuts-box">
+                <div class="deep-cuts-header">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                  </svg>
+                  <span>100-Point Hall of Fame Deep Cuts</span>
+                </div>
+                <ul class="deep-cuts-list" id="reveal-examples"></ul>
+              </div>
+
+              <button type="button" class="btn-primary btn-next-round" id="btn-next-round">
+                <span id="btn-next-round-label">Next Play</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m13 6 6 6-6 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM THUMB-ZONE INPUT DOCK -->
+      <footer id="input-dock" class="input-dock">
+        <div class="feedback-banner is-hidden" id="feedback-banner" role="alert"></div>
+
+        <form id="answer-form" class="answer-form" autocomplete="off" novalidate>
+          <!-- Circular 25s Countdown Ring -->
+          <div class="timer-ring-wrap" id="timer-ring-wrap" aria-label="Time remaining">
+            <svg class="timer-ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+              <circle class="timer-ring-bg" cx="24" cy="24" r="20"/>
+              <circle class="timer-ring-fg" id="timer-ring-fg" cx="24" cy="24" r="20"/>
+            </svg>
+            <span class="timer-seconds" id="timer-seconds">25</span>
+          </div>
+
+          <div class="input-field-wrap">
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input"
+              placeholder="Type a team or player…"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="words"
+              spellcheck="false"
+              enterkeyhint="send"
+              aria-label="Your trivia answer"
+            >
+            <div class="timer-bar-track" aria-hidden="true">
+              <div class="timer-bar-fill" id="timer-bar-fill"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-lock-in" id="btn-lock-in" disabled>
+            Lock In
+          </button>
+        </form>
+
+        <div class="dock-footer">
+          <span class="dock-tip">Typos &amp; nicknames forgiven</span>
+          <button type="button" class="pass-btn" id="btn-pass-round">Pass play</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ===================================================================
+         END-OF-GAME SUMMARY VIEW
+         =================================================================== -->
+    <section id="view-summary" class="view" aria-label="Final Score Summary">
+      <header class="top-bar">
+        <button type="button" class="text-btn" id="btn-summary-home">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <span class="summary-mode-tag" id="summary-mode-tag">Classic Drive</span>
+        <button type="button" class="icon-btn icon-btn-sm btn-sound-toggle" aria-label="Toggle sound" title="Toggle sound" aria-pressed="true">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="summary-main">
+        <div class="summary-hero">
+          <span class="rank-badge" id="summary-rank">All-Pro</span>
+          <div class="summary-big-score">
+            <span id="summary-score">0</span>
+            <span class="summary-max" id="summary-max">/ 700 pts</span>
+          </div>
+          <p class="summary-yards-line" id="summary-yards-line">0 / 7,000 yards gained</p>
+        </div>
+
+        <!-- Visual Drive Chart -->
+        <div class="drive-chart-card">
+          <div class="drive-chart-header">
+            <span>Drive Chart</span>
+            <span class="drive-chart-sub" id="summary-hits-line">0 of 7 completed</span>
+          </div>
+          <div class="drive-chart-bars" id="summary-drive-chart"></div>
+        </div>
+
+        <!-- Share & Replay Actions -->
+        <div class="summary-actions">
+          <button type="button" class="btn-primary btn-share" id="btn-share-result">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="btn-share-label">Share Result</span>
+          </button>
+
+          <div class="summary-secondary-row">
+            <button type="button" class="btn-secondary btn-compact" id="btn-play-again">Play Again</button>
+            <button type="button" class="btn-secondary btn-compact" id="btn-switch-mode">Endless Mode</button>
+          </div>
+        </div>
+
+        <!-- Career Stats Summary -->
+        <div class="home-stats-strip summary-stats">
+          <div class="stat-cell">
+            <span class="stat-value" id="sum-stat-best">0</span>
+            <span class="stat-label">Best Classic</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-cell">
+            <span class="stat-value" id="sum-stat-streak">0</span>
+            <span class="stat-label">Best Streak</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-cell">
+            <span class="stat-value" id="sum-stat-hof">0</span>
+            <span class="stat-label">100-pt Cuts</span>
+          </div>
+        </div>
+
+        <!-- Round-by-Round Recap with Expandable Answer Explorer -->
+        <section class="recap-section" aria-label="Round breakdown">
+          <div class="recap-header">
+            <h3>Play-by-Play Recap</h3>
+            <span>Tap any play to inspect all answers</span>
+          </div>
+          <div class="recap-list" id="summary-recap-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       HOW TO PLAY MODAL
+       =================================================================== -->
+  <div id="modal-rules" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-rules-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-rules-title">How to Play Deep Cut</h2>
+        <button type="button" class="icon-btn icon-btn-sm btn-close-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-lead">
+          Deep Cut is reverse-popularity sports trivia. Anyone can name the superstars—you score big by pulling obscure, accurate answers.
+        </p>
+        <ul class="rules-list">
+          <li><strong>25-second play clock:</strong> Think carefully before you tap <em>Lock In</em>. There is <strong>no speed bonus</strong>—only obscurity counts.</li>
+          <li><strong>Free retries:</strong> Wrong guesses don't end the round. Edit and re-submit until the clock expires.</li>
+          <li><strong>Smart matching:</strong> Last names, common nicknames, abbreviations, and minor 1–2 letter mobile typos are automatically forgiven.</li>
+          <li><strong>6 Rarity Tiers:</strong> Every correct pick drives you downfield from <strong>Bandwagon (10 pts / 100 yds)</strong> all the way to <strong>Hall of Fame Deep Cut (100 pts / 1,000 yds)</strong>.</li>
+          <li><strong>Two Modes:</strong> Play <strong>Classic</strong> (7 rounds, max 700 pts / 7,000 yds) or <strong>Endless Drive</strong> to test your depth across all 36 prompts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       CAREER STATS MODAL
+       =================================================================== -->
+  <div id="modal-stats" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-stats-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-stats-title">Career Stats</h2>
+        <button type="button" class="icon-btn icon-btn-sm btn-close-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="stats-tile">
+            <span class="stats-tile-val" id="modal-stat-played">0</span>
+            <span class="stats-tile-label">Games Played</span>
+          </div>
+          <div class="stats-tile">
+            <span class="stats-tile-val" id="modal-stat-classic-best">0</span>
+            <span class="stats-tile-label">Best Classic Pts</span>
+          </div>
+          <div class="stats-tile">
+            <span class="stats-tile-val" id="modal-stat-classic-avg">0</span>
+            <span class="stats-tile-label">Avg Classic Pts</span>
+          </div>
+          <div class="stats-tile">
+            <span class="stats-tile-val" id="modal-stat-endless-best">0</span>
+            <span class="stats-tile-label">Best Endless Pts</span>
+          </div>
+          <div class="stats-tile">
+            <span class="stats-tile-val" id="modal-stat-streak">0</span>
+            <span class="stats-tile-label">Best Hit Streak</span>
+          </div>
+          <div class="stats-tile">
+            <span class="stats-tile-val" id="modal-stat-hof">0</span>
+            <span class="stats-tile-label">HOF 100-pt Cuts</span>
+          </div>
+        </div>
+        <div class="modal-footer-actions">
+          <button type="button" class="text-btn text-btn-danger" id="btn-reset-stats">Reset local stats</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <script src="./questions.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

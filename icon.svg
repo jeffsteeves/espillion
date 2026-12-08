@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Deep Cut icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#050810"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="turf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#1E293B" stroke-width="6"/>
+  <rect x="76" y="76" width="360" height="360" rx="56" fill="url(#turf)" stroke="#10B981" stroke-opacity="0.35" stroke-width="4"/>
+  <!-- Stadium yard lines -->
+  <g stroke="#34D399" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round">
+    <line x1="104" y1="156" x2="408" y2="156"/>
+    <line x1="104" y1="224" x2="408" y2="224"/>
+    <line x1="104" y1="292" x2="408" y2="292"/>
+    <line x1="104" y1="360" x2="408" y2="360"/>
+  </g>
+  <!-- Bold downfield drive arrow -->
+  <path d="M256 108 L256 356" stroke="url(#gold)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M174 282 L256 372 L338 282" fill="none" stroke="url(#gold)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top floodlight dot -->
+  <circle cx="256" cy="112" r="20" fill="#FDE047"/>
+</svg>
