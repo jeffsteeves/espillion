@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#070B12">
-  <meta name="description" content="Deep Cut — Reverse-popularity sports trivia. Name the rarest correct answer across NFL, NBA, MLB, NHL, NCAA, and Golf to drive downfield.">
+  <meta name="description" content="Deep Cut — Reverse-popularity sports trivia. Name the rarest correct answer across NFL, NBA, MLB, NHL, NCAA, and Golf to launch a Legacy Game shot.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Deep Cut">
@@ -24,6 +24,12 @@
     <div class="turf-grid"></div>
   </div>
 
+  <!-- Full-viewport GPU FX overlays (pointer-events: none) -->
+  <div id="booth-dim-overlay" class="fx-overlay fx-booth-dim" aria-hidden="true"></div>
+  <div id="edge-flag-flash" class="fx-overlay fx-edge-flag" aria-hidden="true"></div>
+  <div id="legacy-flash" class="fx-overlay fx-legacy-flash" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="fx-overlay fx-confetti-canvas" aria-hidden="true"></canvas>
+
   <main class="app-shell">
     <!-- ===================================================================
          HOME / KICKOFF VIEW
@@ -33,8 +39,8 @@
         <div class="brand-lockup">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v15"/>
-              <path d="m7 13 5 6 5-6"/>
+              <path d="M4 18Q12 4 20 7"/>
+              <circle cx="20" cy="7" r="2.2" fill="currentColor" stroke="none"/>
             </svg>
           </span>
           <span class="brand-name">Deep Cut</span>
@@ -75,11 +81,11 @@
           <p class="eyebrow">Reverse-Popularity Sports Trivia</p>
           <h1 class="hero-title">Deep Cut</h1>
           <p class="hero-subtitle">
-            Skip the obvious pick. Name the rarest correct answer in 25&nbsp;seconds to drive further downfield.
+            Skip the obvious pick. Name the rarest correct answer in 25&nbsp;seconds to launch a moonshot Legacy Game.
           </p>
         </div>
 
-        <!-- Compact 6-Tier Yardage Ladder Preview -->
+        <!-- Compact 6-Tier Rarity Ladder Preview -->
         <div class="tier-preview" aria-label="Six sports rarity tiers">
           <div class="tier-preview-header">
             <span>Rarity Ladder</span>
@@ -88,32 +94,32 @@
           <div class="tier-ladder-rows">
             <div class="tier-row" style="--tier-color: #94A3B8">
               <span class="tier-dot"></span>
-              <span class="tier-name">Bandwagon</span>
+              <span class="tier-name">Routine Outing</span>
               <span class="tier-val">10 pts · 100 yds</span>
             </div>
             <div class="tier-row" style="--tier-color: #38BDF8">
               <span class="tier-dot"></span>
-              <span class="tier-name">Casual Fan</span>
+              <span class="tier-name">Solid Shift</span>
               <span class="tier-val">20 pts · 200 yds</span>
             </div>
             <div class="tier-row" style="--tier-color: #22C55E">
               <span class="tier-dot"></span>
-              <span class="tier-name">Box Score</span>
+              <span class="tier-name">Hot Hand</span>
               <span class="tier-val">40 pts · 400 yds</span>
             </div>
             <div class="tier-row" style="--tier-color: #EAB308">
               <span class="tier-dot"></span>
-              <span class="tier-name">Film Room</span>
+              <span class="tier-name">Statement Game</span>
               <span class="tier-val">60 pts · 600 yds</span>
             </div>
             <div class="tier-row" style="--tier-color: #F97316">
               <span class="tier-dot"></span>
-              <span class="tier-name">Stat Head</span>
+              <span class="tier-name">Masterclass</span>
               <span class="tier-val">80 pts · 800 yds</span>
             </div>
-            <div class="tier-row tier-row-hof" style="--tier-color: #FBBF24">
+            <div class="tier-row tier-row-legacy" style="--tier-color: #FBBF24">
               <span class="tier-dot"></span>
-              <span class="tier-name">Hall of Fame Deep Cut</span>
+              <span class="tier-name">Legacy Game</span>
               <span class="tier-val">100 pts · 1,000 yds</span>
             </div>
           </div>
@@ -144,7 +150,7 @@
 
           <button type="button" class="btn-secondary" id="btn-start-endless">
             <span class="btn-label-stack">
-              <span class="btn-main-text">Endless Drive</span>
+              <span class="btn-main-text">Play Endless</span>
               <span class="btn-sub-text">Unlimited prompts · Chase your longest streak</span>
             </span>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -177,11 +183,13 @@
          ACTIVE GAME VIEW
          =================================================================== -->
     <section id="view-game" class="view" aria-label="Active Game">
-      <header class="game-hud">
-        <div class="hud-metric">
-          <span class="hud-label">Yards</span>
-          <span class="hud-value" id="hud-yards">0</span>
-        </div>
+      <header class="game-top-header">
+        <button type="button" class="text-btn" id="btn-quit-game">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>Menu</span>
+        </button>
 
         <div class="hud-center">
           <div class="round-pips" id="hud-pips" aria-label="Round progress"></div>
@@ -191,50 +199,48 @@
           </div>
         </div>
 
-        <div class="hud-metric hud-metric-right">
-          <span class="hud-label">Score</span>
-          <span class="hud-value" id="hud-score">0</span>
-        </div>
-      </header>
-
-      <div class="hud-subbar">
-        <button type="button" class="text-btn" id="btn-quit-game">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m15 18-6-6 6-6"/>
-          </svg>
-          <span>Menu</span>
-        </button>
-
-        <div class="hud-subbar-right">
+        <div class="hud-top-right">
           <button type="button" class="text-btn text-btn-accent is-hidden" id="btn-end-endless">
-            Finish Drive
+            Finish
           </button>
           <button type="button" class="icon-btn icon-btn-sm btn-sound-toggle" aria-label="Toggle sound" title="Toggle sound" aria-pressed="true">
-            <svg class="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+              <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
             </svg>
-            <svg class="icon-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
               <line x1="22" y1="9" x2="16" y2="15"/>
               <line x1="16" y1="9" x2="22" y2="15"/>
             </svg>
           </button>
         </div>
+      </header>
+
+      <div class="game-scoreboard-bar">
+        <div class="hud-metric">
+          <span class="hud-label">Yards</span>
+          <span class="hud-value" id="hud-yards">0</span>
+        </div>
+        <div class="hud-metric hud-metric-right">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
       </div>
 
-      <!-- Main Stage: switches cleanly between Prompt Stage and Reveal Stage -->
+      <!-- Main Stage: switches cleanly between Prompt Stage and Shot Tracer Reveal Stage -->
       <div class="game-stage">
         <!-- PROMPT STAGE -->
         <div id="stage-prompt" class="stage-panel is-active">
           <div class="prompt-layout">
-            <div class="prompt-card">
+            <div class="prompt-card" id="prompt-card">
               <div class="prompt-meta">
                 <span class="league-badge" id="prompt-league">NFL</span>
                 <span class="grace-pill is-hidden" id="grace-pill">Get set…</span>
               </div>
               <h2 class="prompt-text" id="prompt-text">Loading prompt…</h2>
-              <p class="prompt-hint">Rarer valid answers drive further downfield. No speed bonus.</p>
+              <p class="prompt-hint">Rarer valid answers climb higher on the Shot Tracer. No speed bonus.</p>
             </div>
 
             <!-- Cumulative Vertical Stadium Drive Meter -->
@@ -251,61 +257,123 @@
           </div>
         </div>
 
-        <!-- POST-ROUND REVEAL STAGE (Vertical Field Animation + Tier + 3x 100-pt Examples) -->
+        <!-- POST-ROUND BROADCAST SHOT TRACER REVEAL STAGE -->
         <div id="stage-reveal" class="stage-panel" aria-live="polite">
-          <div class="reveal-grid">
-            <!-- Vertical Stadium Field Animation -->
-            <div class="field-lane" aria-label="Stadium field yardage drive">
-              <div class="field-surface">
-                <div class="field-endzone">HOF END ZONE</div>
-                <div class="field-zone-line" data-tier="100" style="--pos: 100%"><span>1,000</span></div>
-                <div class="field-zone-line" data-tier="80" style="--pos: 80%"><span>800</span></div>
-                <div class="field-zone-line" data-tier="60" style="--pos: 60%"><span>600</span></div>
-                <div class="field-zone-line" data-tier="40" style="--pos: 40%"><span>400</span></div>
-                <div class="field-zone-line" data-tier="20" style="--pos: 20%"><span>200</span></div>
-                <div class="field-zone-line" data-tier="10" style="--pos: 10%"><span>100</span></div>
-                <div class="field-progress-trail" id="field-trail"></div>
-                <div class="field-ball-marker" id="field-ball">
-                  <span class="ball-core"></span>
+          <div class="reveal-spotlight" id="reveal-spotlight" aria-hidden="true"></div>
+
+          <!-- Broadcast Shot Tracer Canvas Card -->
+          <div class="tracer-card" id="tracer-card">
+            <div class="tracer-header">
+              <div class="tracer-live-tag">
+                <span class="live-dot" id="tracer-live-dot"></span>
+                <span id="tracer-status-label">STATCAST TRACER</span>
+              </div>
+              <div class="tracer-odometer-group">
+                <div class="odometer-chip">
+                  <span class="odometer-label">SCORE</span>
+                  <span class="odometer-value odometer-pts" id="reveal-points">+0</span>
                 </div>
-                <div class="field-los">LOS · 0</div>
+                <div class="odometer-chip">
+                  <span class="odometer-label">RARITY</span>
+                  <span class="odometer-value odometer-rarity" id="reveal-rarity">85.0%</span>
+                </div>
               </div>
             </div>
 
-            <!-- Reveal Details Card -->
-            <div class="reveal-card">
-              <div class="reveal-tier-badge" id="reveal-tier-badge">Hall of Fame Deep Cut</div>
-              <div class="reveal-score-line">
-                <span class="reveal-points" id="reveal-points">+100 pts</span>
-                <span class="reveal-yards" id="reveal-yards">+1,000 yds</span>
-              </div>
+            <div class="tracer-svg-wrap">
+              <svg id="shot-tracer-svg" class="shot-tracer-svg" viewBox="0 0 360 168" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Broadcast Shot Tracer trajectory">
+                <defs>
+                  <linearGradient id="tracer-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#10B981"/>
+                    <stop offset="55%" id="tracer-grad-mid" stop-color="#22C55E"/>
+                    <stop offset="100%" id="tracer-grad-tip" stop-color="#FDE047"/>
+                  </linearGradient>
+                  <linearGradient id="tracer-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" id="tracer-area-top" stop-color="#FBBF24" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                  </linearGradient>
+                  <radialGradient id="ball-halo-grad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                    <stop offset="45%" id="ball-halo-color" stop-color="#FBBF24" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
 
-              <div class="reveal-answer-box">
-                <span class="reveal-answer-label" id="reveal-answer-label">Your Pick</span>
-                <strong class="reveal-answer-name" id="reveal-answer-name">—</strong>
-                <span class="reveal-match-note is-hidden" id="reveal-match-note"></span>
-              </div>
+                <!-- Stadium Perspective Field Arcs & Altitude Grid -->
+                <g class="tracer-grid-lines">
+                  <line x1="16" y1="146" x2="344" y2="146" class="tracer-baseline"/>
+                  <line x1="16" y1="126" x2="318" y2="126" class="tracer-tier-line" data-tier="10"/>
+                  <line x1="16" y1="106" x2="318" y2="106" class="tracer-tier-line" data-tier="20"/>
+                  <line x1="16" y1="84" x2="318" y2="84" class="tracer-tier-line" data-tier="40"/>
+                  <line x1="16" y1="62" x2="318" y2="62" class="tracer-tier-line" data-tier="60"/>
+                  <line x1="16" y1="40" x2="318" y2="40" class="tracer-tier-line" data-tier="80"/>
+                  <line x1="16" y1="20" x2="318" y2="20" class="tracer-tier-line" data-tier="100"/>
+                </g>
 
+                <!-- Right-edge Tier Altitude Markers -->
+                <g class="tracer-tier-labels">
+                  <text x="348" y="130" data-tier="10">10</text>
+                  <text x="348" y="110" data-tier="20">20</text>
+                  <text x="348" y="88" data-tier="40">40</text>
+                  <text x="348" y="66" data-tier="60">60</text>
+                  <text x="348" y="44" data-tier="80">80</text>
+                  <text x="348" y="24" data-tier="100">100</text>
+                </g>
+
+                <!-- Launch tee / home plate marker -->
+                <circle cx="24" cy="146" r="3.5" class="tracer-launch-dot"/>
+
+                <!-- Ghost reference curve -->
+                <path id="tracer-ghost-path" class="tracer-ghost-path" d="M 24 146 Q 180 146 330 146" fill="none"/>
+                <!-- Soft wide ribbon glow (GPU stroke-dashoffset) -->
+                <path id="tracer-glow-path" class="tracer-glow-path" d="M 24 146 Q 180 146 330 146" fill="none"/>
+                <!-- Crisp core Shot Tracer arc -->
+                <path id="tracer-core-path" class="tracer-core-path" d="M 24 146 Q 180 146 330 146" fill="none"/>
+
+                <!-- Leading Ball + Halo (positioned via transform translate3d) -->
+                <g id="tracer-projectile" class="tracer-projectile">
+                  <circle cx="0" cy="0" r="14" fill="url(#ball-halo-grad)"/>
+                  <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="#070B12" stroke-width="1"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="tracer-footer-meta">
+              <span id="reveal-yards" class="tracer-yards-pill">+0 yds</span>
+              <span id="tracer-arc-note" class="tracer-arc-note">Tracking launch angle…</span>
+            </div>
+          </div>
+
+          <!-- Reveal Details Card -->
+          <div class="reveal-card" id="reveal-card">
+            <div class="reveal-top-row">
+              <div class="reveal-tier-badge" id="reveal-tier-badge">Tracking…</div>
+              <span class="reveal-match-note is-hidden" id="reveal-match-note"></span>
+            </div>
+
+            <div class="reveal-answer-box">
+              <span class="reveal-answer-label" id="reveal-answer-label">Locked In</span>
+              <strong class="reveal-answer-name" id="reveal-answer-name">—</strong>
               <p class="reveal-flavor" id="reveal-flavor"></p>
-
-              <div class="deep-cuts-box">
-                <div class="deep-cuts-header">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-                  </svg>
-                  <span>100-Point Hall of Fame Deep Cuts</span>
-                </div>
-                <ul class="deep-cuts-list" id="reveal-examples"></ul>
-              </div>
-
-              <button type="button" class="btn-primary btn-next-round" id="btn-next-round">
-                <span id="btn-next-round-label">Next Play</span>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"/>
-                  <path d="m13 6 6 6-6 6"/>
-                </svg>
-              </button>
             </div>
+
+            <div class="deep-cuts-box" id="deep-cuts-box">
+              <div class="deep-cuts-header">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                <span>3 Example Legacy Game Answers (100 pts)</span>
+              </div>
+              <ul class="deep-cuts-list" id="reveal-examples"></ul>
+            </div>
+
+            <button type="button" class="btn-primary btn-next-round" id="btn-next-round">
+              <span id="btn-next-round-label">Next Play</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m13 6 6 6-6 6"/>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -313,6 +381,13 @@
       <!-- BOTTOM THUMB-ZONE INPUT DOCK -->
       <footer id="input-dock" class="input-dock">
         <div class="feedback-banner is-hidden" id="feedback-banner" role="alert"></div>
+
+        <!-- Booth Review Collapsed Pill (300ms beat on Lock In) -->
+        <div class="booth-review-pill is-hidden" id="booth-review-pill" aria-live="polite">
+          <span class="booth-dot" aria-hidden="true"></span>
+          <span class="booth-label">Booth Review</span>
+          <span class="booth-answer" id="booth-review-answer"></span>
+        </div>
 
         <form id="answer-form" class="answer-form" autocomplete="off" novalidate>
           <!-- Circular 25s Countdown Ring -->
@@ -347,7 +422,7 @@
           </button>
         </form>
 
-        <div class="dock-footer">
+        <div class="dock-footer" id="dock-footer">
           <span class="dock-tip">Typos &amp; nicknames forgiven</span>
           <button type="button" class="pass-btn" id="btn-pass-round">Pass play</button>
         </div>
@@ -410,7 +485,7 @@
 
           <div class="summary-secondary-row">
             <button type="button" class="btn-secondary btn-compact" id="btn-play-again">Play Again</button>
-            <button type="button" class="btn-secondary btn-compact" id="btn-switch-mode">Endless Mode</button>
+            <button type="button" class="btn-secondary btn-compact" id="btn-switch-mode">Play Endless</button>
           </div>
         </div>
 
@@ -427,8 +502,8 @@
           </div>
           <div class="stat-divider" aria-hidden="true"></div>
           <div class="stat-cell">
-            <span class="stat-value" id="sum-stat-hof">0</span>
-            <span class="stat-label">100-pt Cuts</span>
+            <span class="stat-value" id="sum-stat-legacy">0</span>
+            <span class="stat-label">Legacy Games</span>
           </div>
         </div>
 
@@ -466,8 +541,8 @@
           <li><strong>25-second play clock:</strong> Think carefully before you tap <em>Lock In</em>. There is <strong>no speed bonus</strong>—only obscurity counts.</li>
           <li><strong>Free retries:</strong> Wrong guesses don't end the round. Edit and re-submit until the clock expires.</li>
           <li><strong>Smart matching:</strong> Last names, common nicknames, abbreviations, and minor 1–2 letter mobile typos are automatically forgiven.</li>
-          <li><strong>6 Rarity Tiers:</strong> Every correct pick drives you downfield from <strong>Bandwagon (10 pts / 100 yds)</strong> all the way to <strong>Hall of Fame Deep Cut (100 pts / 1,000 yds)</strong>.</li>
-          <li><strong>Two Modes:</strong> Play <strong>Classic</strong> (7 rounds, max 700 pts / 7,000 yds) or <strong>Endless Drive</strong> to test your depth across all 36 prompts.</li>
+          <li><strong>6 Rarity Tiers:</strong> Watch the Shot Tracer climb from <strong>Routine Outing (10 pts / 100 yds)</strong> through <strong>Solid Shift (20)</strong>, <strong>Hot Hand (40)</strong>, <strong>Statement Game (60)</strong>, and <strong>Masterclass (80)</strong> up to <strong>Legacy Game (100 pts / 1,000 yds)</strong>.</li>
+          <li><strong>Two Modes:</strong> Play <strong>Classic</strong> (7 rounds, max 700 pts / 7,000 yds) or <strong>Endless</strong> to test your depth across all 36 prompts.</li>
         </ul>
       </div>
     </div>
@@ -510,8 +585,8 @@
             <span class="stats-tile-label">Best Hit Streak</span>
           </div>
           <div class="stats-tile">
-            <span class="stats-tile-val" id="modal-stat-hof">0</span>
-            <span class="stats-tile-label">HOF 100-pt Cuts</span>
+            <span class="stats-tile-val" id="modal-stat-legacy">0</span>
+            <span class="stats-tile-label">Legacy Games (100)</span>
           </div>
         </div>
         <div class="modal-footer-actions">

@@ -3,74 +3,86 @@
  * 36 curated prompts (6 each across NFL, NBA, MLB, NHL, College Basketball, and Golf)
  *
  * Tier scale:
- *   10  = Bandwagon (100 yds)
- *   20  = Casual Fan (200 yds)
- *   40  = Box Score (400 yds)
- *   60  = Film Room (600 yds)
- *   80  = Stat Head (800 yds)
- *   100 = Hall of Fame Deep Cut (1,000 yds)
+ *   10  = Routine Outing (100 yds)
+ *   20  = Solid Shift (200 yds)
+ *   40  = Hot Hand (400 yds)
+ *   60  = Statement Game (600 yds)
+ *   80  = Masterclass (800 yds)
+ *   100 = Legacy Game (1,000 yds)
  */
 
 window.DEEP_CUT_TIERS = [
   {
     points: 10,
     yards: 100,
-    key: "bandwagon",
-    label: "Bandwagon",
-    shortLabel: "Bandwagon",
+    key: "routine",
+    label: "Routine Outing",
+    shortLabel: "Routine",
     emoji: "⬜",
     color: "#94A3B8",
+    rarityMin: 58.0,
+    rarityMax: 79.0,
     flavor: "The headline pick everyone locks in first."
   },
   {
     points: 20,
     yards: 200,
-    key: "casual",
-    label: "Casual Fan",
-    shortLabel: "Casual",
+    key: "solid",
+    label: "Solid Shift",
+    shortLabel: "Solid Shift",
     emoji: "🟦",
     color: "#38BDF8",
-    flavor: "Solid prime-time recall. Moving the chains."
+    rarityMin: 31.0,
+    rarityMax: 49.0,
+    flavor: "Clean prime-time recall. Moving the chains."
   },
   {
     points: 40,
     yards: 400,
-    key: "boxscore",
-    label: "Box Score",
-    shortLabel: "Box Score",
+    key: "hothand",
+    label: "Hot Hand",
+    shortLabel: "Hot Hand",
     emoji: "🟩",
     color: "#22C55E",
-    flavor: "Real fan territory. Clean chunk play downfield."
+    rarityMin: 14.0,
+    rarityMax: 25.0,
+    flavor: "Real fan territory. Finding rhythm downfield."
   },
   {
     points: 60,
     yards: 600,
-    key: "filmroom",
-    label: "Film Room",
-    shortLabel: "Film Room",
+    key: "statement",
+    label: "Statement Game",
+    shortLabel: "Statement",
     emoji: "🟨",
     color: "#EAB308",
-    flavor: "You study the tape. Big gain into enemy territory."
+    rarityMin: 5.5,
+    rarityMax: 11.5,
+    flavor: "You study the tape. Big-time pull under the lights."
   },
   {
     points: 80,
     yards: 800,
-    key: "stathead",
-    label: "Stat Head",
-    shortLabel: "Stat Head",
+    key: "masterclass",
+    label: "Masterclass",
+    shortLabel: "Masterclass",
     emoji: "🟧",
     color: "#F97316",
-    flavor: "Almanac-grade pull. Deep red-zone strike."
+    rarityMin: 1.8,
+    rarityMax: 4.4,
+    flavor: "Almanac-grade recall. Pure broadcast artistry."
   },
   {
     points: 100,
     yards: 1000,
-    key: "hof",
-    label: "Hall of Fame Deep Cut",
-    shortLabel: "HOF Deep Cut",
+    key: "legacy",
+    label: "Legacy Game",
+    shortLabel: "Legacy Game",
     emoji: "🏆",
     color: "#FBBF24",
-    flavor: "Legendary obscure pull. All the way to the house!"
+    rarityMin: 0.4,
+    rarityMax: 1.3,
+    flavor: "Moonshot deep cut. Immortalized in the rafters!"
   }
 ];
 

@@ -3,7 +3,7 @@
  * All asset paths are strictly relative to scope (./)
  */
 
-const CACHE_NAME = "deep-cut-v1";
+const CACHE_NAME = "deep-cut-v2";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
